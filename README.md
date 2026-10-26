@@ -1,103 +1,284 @@
 # venturi-design
 
-Agency UX/UI doctrine plugin for Claude Code (Venturi AI). It gives every Claude session one
-design doctrine, applied the same way on every machine: when building a screen, page or
-visual, when reviewing and scoring an existing screen, and when setting up a client charter.
+Plugin Claude Code qui porte la doctrine UX/UI de l'agence Venturi AI. Chaque session Claude
+applique la même doctrine, sur toutes les machines : pour concevoir un écran, une page ou un
+visuel, pour relire et noter un écran existant, et pour poser la charte d'un client.
 
-Covered surfaces: WeWeb + Supabase business apps, HTML prototypes, marketing sites and
-landing pages, generated marketing visuals.
+**Surfaces couvertes** : applications métier WeWeb + Supabase, prototypes HTML, sites et
+landing pages, visuels marketing générés.
 
-## Install
+**Contenu** : 704 principes (sources : chaîne Tim Gabe, reels, supplément B2B, NegoFlow
+Marketing) et 44 décisions d'arbitrage (D1 à D44), une skill, un agent de relecture et un
+contrôle HTML.
 
-In Claude Code, on each machine:
+## Sommaire
+
+1. [Prérequis](#prérequis)
+2. [Installation](#installation)
+3. [Mise à jour, désactivation, désinstallation](#mise-à-jour-désactivation-désinstallation)
+4. [Utilisation](#utilisation)
+5. [Ordre de priorité et niveaux des règles](#ordre-de-priorité-et-niveaux-des-règles)
+6. [Dépannage](#dépannage)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Contribuer](#contribuer)
+9. [Changelog](#changelog)
+
+## Prérequis
+
+- **Claude Code** installé (CLI, app de bureau ou extension IDE) et connecté
+  (`claude auth login`).
+- **Accès au dépôt** : il est privé, sous le compte GitHub `venturi-ai`. Demander une
+  invitation de collaborateur à Stanislas, l'accepter, puis vérifier que `git` ou `gh` est
+  connecté à ce compte GitHub sur la machine (`gh auth status`).
+- **Node.js** pour le contrôle HTML. **Python 3** et **uv** seulement pour contribuer.
+
+## Installation
+
+À faire une fois par machine. Le plugin s'installe pour l'utilisateur (scope `user`) et sert
+ensuite dans tous les projets.
+
+### Depuis un terminal (recommandé)
+
+Fonctionne partout, y compris quand on utilise l'app de bureau.
+
+```bash
+claude plugin marketplace add venturi-ai/venturi-design
+```
+
+```bash
+claude plugin install venturi-design@venturi-design
+```
+
+### Depuis une session Claude Code en terminal
 
 ```
 /plugin marketplace add venturi-ai/venturi-design
 /plugin install venturi-design@venturi-design
 ```
 
-Check with `/plugin` that `venturi-design` is installed; the skill `venturi-design` and the
-agent `venturi-design-reviewer` then become available.
+### Vérifier
 
-## Update
-
-```
-/plugin marketplace update venturi-design
+```bash
+claude plugin list
 ```
 
-Background auto-update of a private marketplace needs a GitHub token on the machine. Without
-one, run the command above to fetch a new version.
+La ligne `venturi-design@venturi-design` doit afficher la version et `✔ enabled`. Dans une
+nouvelle session, deux éléments deviennent disponibles :
 
-## Team access
+- la skill `venturi-design:venturi-design` ;
+- l'agent `venturi-design:venturi-design-reviewer`.
 
-The repository is private and owned by the `venturi-ai` GitHub user. Each team member installs
-with their own GitHub account, which needs a collaborator invitation to the repository. Ask
-Stanislas for the invitation, accept it, then run the install commands.
+Les sessions déjà ouvertes ne voient le plugin qu'après redémarrage.
 
-## Usage
+## Mise à jour, désactivation, désinstallation
 
-The skill triggers on design work for agency and client projects. To make sure it is used,
-name it in the request ("avec venturi-design") or invoke `/venturi-design:venturi-design`.
-
-Three modes:
-
-| Mode | What it does |
+| Action | Commande |
 |---|---|
-| Build (default) | Designs or builds a WeWeb screen, an HTML prototype, a site page or a visual. Reads the floor and the client `DESIGN.md`, loads only the references it needs, self-reviews before delivery and ends with a delivery report. |
-| Review | Audits an existing screen and returns a scored report: findings P0 to P3 with the rule they break and a concrete fix, a score out of 10 on six axes, and a verdict (to rework, shippable with reservations, shippable). |
-| Client charter | Creates or checks the client `DESIGN.md` at the repository root, in the Impeccable/Stitch format, and lists the client choices that touch the floor. |
+| Récupérer la dernière version | `claude plugin marketplace update venturi-design` puis `claude plugin update venturi-design@venturi-design` |
+| Désactiver sans désinstaller | `claude plugin disable venturi-design@venturi-design` |
+| Réactiver | `claude plugin enable venturi-design@venturi-design` |
+| Désinstaller | `claude plugin uninstall venturi-design@venturi-design` |
+| Retirer la marketplace | `claude plugin marketplace remove venturi-design` |
 
-### Calling a review
+La mise à jour automatique d'une marketplace privée demande un jeton GitHub sur la machine.
+Sans jeton, lancer la mise à jour à la main après chaque nouvelle version (voir le
+[changelog](#changelog)).
 
-Ask for it in plain words, for example "Relis cet écran en mode relecture venturi-design",
-and give the material: a screenshot, a URL, the code, or the WeWeb page. The main session
-gathers the material (browsing stays in the main session, read-only), runs the HTML linter on
-HTML deliverables, then hands everything to the `venturi-design-reviewer` agent. The agent
-has no browser tools; it scores from what it receives with a fixed rubric, so the same
-findings always give the same scores.
+## Utilisation
 
-The HTML linter can also be run by hand:
+La skill se déclenche d'elle-même sur le travail de design des projets de l'agence et des
+clients. Pour être sûr qu'elle est utilisée, la nommer dans la demande (« avec
+venturi-design ») ou l'appeler directement :
 
 ```
-node plugins/venturi-design/skills/venturi-design/scripts/lint-html.mjs <file...>
+/venturi-design:venturi-design
 ```
 
-## Precedence
+Elle ne se déclenche pas pour du code sans effet sur l'interface (back, SQL, workflows de
+données) ni pour des questions d'UI générales sans lien avec un projet Venturi.
 
-1. The doctrine floor is non-negotiable.
-2. The client identity wins: palette, type, spacing, radii, imagery, voice.
-3. Then the doctrine defaults.
+### Comment elle travaille
 
-Any conflict between these levels is reported to the human, never settled silently (D22,
-D37). A default can be overridden with a written reason, recorded in the client `DESIGN.md`.
+1. Elle identifie la **surface** (app WeWeb, prototype HTML, site, visuel) et le **mode**
+   (construction, relecture, charte client). Elle pose la question si la demande est floue.
+2. Elle lit le **plancher** (`floor.md`, règles non négociables), puis le `DESIGN.md` du
+   client à la racine du dépôt courant, puis les **défauts** de l'agence (`defaults.md`).
+3. Elle ne charge que les références utiles à la tâche (fichier de surface et quelques
+   thèmes), jamais toute la doctrine.
+4. Elle signale tout conflit entre la charte du client et la doctrine au lieu de trancher
+   seule, avec deux ou trois options.
 
-## Contributing
+Elle répond en français. Code, identifiants et messages de commit restent en anglais.
 
-The doctrine in `doctrine/` is the source of truth: `decisions.md`, `levels.json` and
-`principles/*.jsonl`. The files `floor.md`, `defaults.md` and `references/topics/` in the
-skill are generated from it: never edit them by hand.
+### Mode Construction (par défaut)
 
-1. Create a branch from `main`; never commit on `main`.
-2. Edit `doctrine/`, or the hand-written skill files (`SKILL.md`, `modes/`,
+Pour concevoir ou construire un écran, une page ou un visuel. La skill s'auto-relit avant de
+livrer et termine par un compte rendu de livraison.
+
+Exemples de demandes :
+
+- « Avec venturi-design, construis la popup de création de facture dans WeWeb : client,
+  date, lignes d'articles, total TTC. »
+- « Fais un prototype HTML de la liste des commandes, avec filtres et pagination. »
+- « Conçois la landing page de lancement du module Stock. »
+- « Génère un visuel LinkedIn pour annoncer la nouvelle fonctionnalité d'export. »
+
+### Mode Relecture
+
+Pour auditer un écran existant. Le rapport donne :
+
+- les constats classés de P0 (bloquant) à P3 (finition), chacun avec la règle enfreinte et
+  une correction concrète ;
+- une note sur 10 sur six axes : accessibilité, formulaires et saisie, états, hiérarchie et
+  mise en page, cohérence avec la charte, textes ;
+- un verdict : « à reprendre » (au moins un P0), « livrable » (aucun P0 et chaque axe
+  noté à 7 ou plus) ou « livrable avec réserves ».
+
+Exemples de demandes :
+
+- « Relis cet écran en mode relecture venturi-design » avec une capture d'écran.
+- « Fais une relecture venturi-design de la page Commandes du staging NegoFlow. »
+- « Relis `prototype/index.html` avec venturi-design. »
+
+Fournir la matière : capture, URL, code ou page WeWeb. La session principale la rassemble
+(navigation en lecture seule, aucune modification de données sans accord), passe le
+contrôle HTML sur les livrables HTML, puis confie le tout à l'agent
+`venturi-design-reviewer`. Cet agent n'a pas de navigateur : il note uniquement ce qu'il
+reçoit, avec une grille fixe, pour que les mêmes constats donnent toujours les mêmes notes.
+
+### Mode Charte client
+
+Pour créer ou vérifier le `DESIGN.md` d'un client, à la racine de son dépôt, au format
+Impeccable/Stitch (jetons en en-tête, règles nommées). Le modèle de départ est
+[`templates/DESIGN.md`](plugins/venturi-design/skills/venturi-design/templates/DESIGN.md).
+La skill liste aussi les choix du client qui touchent au plancher, pour arbitrage.
+
+Exemples de demandes :
+
+- « Crée le DESIGN.md de ce client avec venturi-design, à partir de sa charte PDF. »
+- « Vérifie le DESIGN.md de ce dépôt contre la doctrine venturi-design. »
+
+Sans `DESIGN.md`, la skill le signale et propose ce mode. Ce n'est pas bloquant : elle
+travaille alors avec les défauts de l'agence sur le contenu existant, sans inventer de
+marque.
+
+### Contrôle HTML
+
+Contrôle sans dépendance des livrables HTML/CSS. Il signale sans bloquer (code de sortie 0),
+au format `fichier:ligne règle message`. Règles : `missing-lang`, `input-unlabelled`,
+`login-autocomplete-off`, `focus-removed`, `font-default`, `gradient-text`,
+`image-not-webp`, `em-dash`.
+
+Depuis ce dépôt :
+
+```bash
+node plugins/venturi-design/skills/venturi-design/scripts/lint-html.mjs chemin/vers/page.html
+```
+
+Depuis le plugin installé (remplacer `1.0.0` par la version installée) :
+
+```bash
+node ~/.claude/plugins/cache/venturi-design/venturi-design/1.0.0/skills/venturi-design/scripts/lint-html.mjs chemin/vers/page.html
+```
+
+En mode Relecture, la skill le lance elle-même.
+
+## Ordre de priorité et niveaux des règles
+
+1. **Le plancher de la doctrine ne se négocie pas** : contraste, focus, clavier, statut
+   jamais signalé par la couleur seule, formulaires, tableaux, états, vérité des données,
+   mécaniques limites.
+2. **L'identité du client l'emporte** : palette, typo, espacements, rayons, imagerie, voix.
+3. **Puis les défauts de la doctrine.**
+
+Tout conflit entre ces niveaux est signalé à l'humain, jamais tranché en silence (D22, D37).
+
+| Niveau | Effet |
+|---|---|
+| `floor` | Respecté sans exception. Une violation est un P0 en relecture. |
+| `default` | S'applique sauf raison écrite, consignée dans le `DESIGN.md` du client (section « Overrides of agency defaults »). Une dérogation sans raison est un P1. |
+| `finish` | Qualité visuelle et émotion, une fois le plancher et la structure en place. |
+| `platform-limit` | Règle du plancher que la plateforme ne permet pas nativement (WeWeb aujourd'hui). Le contournement natif décrit dans `references/weweb-limits.md` est obligatoire. L'écart est signalé comme limite connue, jamais noté P0. |
+
+## Dépannage
+
+| Symptôme | Cause probable et solution |
+|---|---|
+| La skill ne se déclenche pas | Session ouverte avant l'installation : en ouvrir une nouvelle. Sinon, nommer « venturi-design » dans la demande ou appeler `/venturi-design:venturi-design`. |
+| `marketplace add` échoue (dépôt introuvable, 404) | Invitation au dépôt non acceptée, ou compte GitHub de la machine différent. Vérifier avec `gh auth status`. |
+| `/plugin` indisponible dans l'app de bureau | Les commandes `/plugin` ouvrent une fenêtre de terminal. Passer par `claude plugin …` dans un terminal. |
+| Ancienne version après une publication | Lancer `claude plugin marketplace update venturi-design` puis `claude plugin update venturi-design@venturi-design`. |
+| Une autre skill de design contredit venturi-design | venturi-design l'emporte (D22). Ajouter la règle de priorité au `CLAUDE.md` global si elle n'y est pas déjà. |
+
+## Structure du dépôt
+
+```
+.claude-plugin/marketplace.json        marketplace (un seul plugin)
+plugins/venturi-design/
+  .claude-plugin/plugin.json           manifeste et version du plugin
+  agents/venturi-design-reviewer.md    agent de relecture notée
+  skills/venturi-design/
+    SKILL.md                           point d'entrée : surface, mode, chargements
+    floor.md, defaults.md              générés depuis doctrine/
+    modes/                             build.md, review.md, client-charter.md
+    references/surfaces/               une fiche par surface
+    references/topics/                 13 thèmes, générés depuis doctrine/
+    references/weweb-limits.md         limites WeWeb et contournements
+    references/libraries.md            bibliothèques de référence (D36)
+    templates/DESIGN.md                modèle de charte client
+    scripts/lint-html.mjs              contrôle HTML
+doctrine/                              source de vérité
+  decisions.md                         D1 à D44
+  levels.json                          niveau de chaque décision et principe
+  principles/*.jsonl                   principes par source
+tools/build_references.py              générateur des références
+tests/                                 tests Python et Node
+evals/                                 scénarios de comportement et résultats
+```
+
+## Contribuer
+
+La doctrine de `doctrine/` fait foi. `floor.md`, `defaults.md` et `references/topics/` en
+sont générés : ne jamais les modifier à la main. Toute modification de la doctrine passe par
+un arbitrage humain.
+
+1. Créer une branche depuis `main`. Jamais de commit sur `main`.
+2. Modifier `doctrine/`, ou les fichiers rédigés à la main : `SKILL.md`, `modes/`,
    `references/surfaces/`, `references/weweb-limits.md`, `references/libraries.md`,
-   `templates/`, the agent).
-3. Regenerate the references: `python3 tools/build_references.py`.
-4. Run both test suites:
+   `templates/`, l'agent.
+3. Régénérer les références :
+   ```bash
+   python3 tools/build_references.py
    ```
+4. Lancer les tests et la validation :
+   ```bash
    uv run --with pytest pytest -q
+   ```
+   ```bash
    node --test tests/
    ```
-5. For a change of behaviour, rerun the relevant scenarios of `evals/scenarios.md` with
-   `python3 evals/run.py <scenario> <with|without>`. A `without` run is a valid baseline only
-   when venturi-design is not installed globally, or is disabled in `/plugin`, on that machine.
-6. Bump the version in `plugins/venturi-design/.claude-plugin/plugin.json` and
-   `.claude-plugin/marketplace.json` (semantic versioning) and add a changelog entry below.
-7. Commit with Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), subject of
-   50 characters or less, in English. Open a pull request; it is squash-merged.
+   ```bash
+   claude plugin validate .
+   ```
+5. Pour un changement de comportement, relancer les scénarios concernés de
+   `evals/scenarios.md` :
+   ```bash
+   python3 evals/run.py <scénario> <with|without>
+   ```
+   Une exécution `without` n'est une base valable que si venturi-design n'est pas installé,
+   ou est désactivé, sur la machine.
+6. Monter la version (versionnage sémantique) dans
+   `plugins/venturi-design/.claude-plugin/plugin.json` et `.claude-plugin/marketplace.json`,
+   puis ajouter une entrée au changelog.
+7. Commits au format Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`),
+   sujet de 50 caractères au plus, en anglais. Ouvrir une PR, fusionnée en squash, puis
+   poser le tag `vX.Y.Z` sur `main`.
 
 ## Changelog
 
-- 1.0.0: first version. Build, review and client charter modes, the reviewer agent, the HTML
-  linter, references generated from the doctrine (D1 to D44 and 714 principles,
-  704 once the 10 duplicates are set aside), WeWeb limits
-  from the recette of 26/10/2026.
+- **1.0.0** (26/10/2026) : première version.
+  - Modes Construction, Relecture et Charte client, agent de relecture, contrôle HTML.
+  - Références générées depuis la doctrine : D1 à D44 et 714 principes (704 hors doublons).
+  - Limites WeWeb issues de la recette du 26/10/2026.
+  - Les mécaniques limites (D10) sont rendues comme « à ne pas faire », sans liste
+    Faire/Éviter. F-64 et E-40 sont sortis de D10.
