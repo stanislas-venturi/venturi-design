@@ -1,0 +1,10 @@
+{
+  "decisions": {"D1": "default", "D29": "floor", "D30": "floor"},
+  "decisions_en": {
+    "D1": "Short onboarding: Short by default.",
+    "D29": "Action lexicon: Save means edit.",
+    "D30": "Undo toast: At least 10 s."
+  },
+  "floor_principles": ["T-01", "T-02"],
+  "platform_limits": {"weweb": ["T-02"]}
+}

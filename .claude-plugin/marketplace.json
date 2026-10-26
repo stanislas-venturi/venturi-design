@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "venturi-design",
+  "owner": {
+    "name": "Venturi AI"
+  },
+  "description": "Venturi AI marketplace for the venturi-design Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "venturi-design",
+      "source": "./plugins/venturi-design",
+      "description": "Agency UX/UI doctrine for Venturi AI projects: builds and reviews WeWeb apps, HTML prototypes, sites and marketing visuals against validated rules and the client's DESIGN.md.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}

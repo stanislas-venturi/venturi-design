@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bad page</title>
+<style>
+body { font-family: "Inter", sans-serif; }
+.title { background-clip: text; color: transparent; }
+button { outline: none; }
+</style>
+</head>
+<body>
+<h1 class="title">Bienvenue chez nous</h1>
+<p>Une offre simple — sans surprise.</p>
+<img src="/img/hero.png" alt="Hero">
+<label for="email">Email</label>
+<input type="email" id="email">
+<input type="text" name="q">
+<input type="hidden" name="csrf" value="x">
+<form action="/login">
+  <input type="password" name="pw" autocomplete="off" aria-label="Mot de passe">
+</form>
+</body>
+</html>

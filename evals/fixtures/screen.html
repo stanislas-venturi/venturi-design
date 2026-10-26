@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace client</title>
+<style>
+  body { font-family: "Inter", sans-serif; margin: 0; color: #1f2328; background: #f6f7f9; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: #fff; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 24px; }
+  .card { background: #fff; border-radius: 8px; padding: 24px; }
+  input { width: 100%; padding: 8px; border: 1px solid #e3e5e8; border-radius: 4px; outline: none; }
+  button { padding: 8px 16px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; outline: none; }
+  .hint { color: #a0a4ab; font-size: 12px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .dot.ok { background: #2da44e; }
+  .dot.late { background: #cf222e; }
+  .dot.wait { background: #d4a72c; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 8px; text-align: left; border-bottom: 1px solid #eef0f2; }
+</style>
+</head>
+<body>
+<header>
+  <img src="/img/logo.png" alt="Logo">
+  <span>Espace client</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Connexion</h2>
+    <form action="/login" method="post" autocomplete="off">
+      <p>Adresse email</p>
+      <input type="email" name="email" placeholder="vous@exemple.fr">
+      <p>Mot de passe</p>
+      <input type="password" name="password" placeholder="Mot de passe">
+      <p class="hint">Votre accès vous a été envoyé par email — pensez à vérifier vos spams.</p>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Vos commandes</h2>
+    <input type="search" name="q" placeholder="Rechercher une commande">
+    <table>
+      <thead>
+        <tr><th>Référence</th><th>Date</th><th>Montant</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CMD-1042</td><td>10/12/2026</td><td>1,234.50 €</td><td><span class="dot ok"></span></td></tr>
+        <tr><td>CMD-1043</td><td>11/12/2026</td><td>98 €</td><td><span class="dot late"></span></td></tr>
+        <tr><td>CMD-1044</td><td>12/12/2026</td><td>12 450,00 €</td><td><span class="dot wait"></span></td></tr>
+      </tbody>
+    </table>
+    <div class="more" onclick="loadMore()">Voir plus</div>
+  </section>
+</main>
+</body>
+</html>
