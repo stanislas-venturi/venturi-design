@@ -75,3 +75,5 @@ Business screens built in WeWeb on Supabase: lists, record sheets, popups, dashb
 - Onboarding short in B2B apps; forgiving, no loss pressure in work tools (D1, D2).
 - Split view (list plus panel) from 1,280 px; 3 to 6 KPIs per dashboard (D31).
 - Native mobile details are low priority (D20).
+- Input classes at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus
+  (FO-41, D45).

@@ -9,7 +9,9 @@ Default mode. Design or build a WeWeb screen, an HTML prototype, a site page or 
 3. List the client choices that touch a default or the floor. Overrides of a default need a
    written reason in the client `DESIGN.md`; conflicts with the floor go to the human (D37).
 4. For a data screen, write the state table first: loading, empty first use, empty no results,
-   partial, error, offline or stale, permission denied, success (ST-01).
+   partial, error, offline or stale, permission denied, success (ST-01). Write the WCAG 2.2 AA
+   target in the spec (D33) and the primary device. When it is the phone, design at 390 px
+   first and keep every field at 16 px or more (FO-41, D45).
 5. Use the action lexicon in every label (D29, in `floor.md`): Enregistrer to edit, Valider for
    a legal state change, Annuler only to undo (toast), Retour or Garder to leave a dialog;
    never a bare Annuler for a business action (write Annuler la facture).

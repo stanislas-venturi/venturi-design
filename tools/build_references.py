@@ -63,6 +63,7 @@ BADGES = {
 PRIORITY_RANK = {"P1": 0, "P2": 1, "P3": 2}
 CONFIDENCE_RANK = {"high": 0, "medium": 1, "low": 2}
 WEWEB_MARK = "[WeWeb: platform-limit, see references/weweb-limits.md]"
+SPEC_MARK = "[spec rule: judged once per spec, see modes/review.md]"
 MAX_ITEMS = 2
 MAX_NUMBERS = 80
 MAX_BULLET = 400
@@ -204,7 +205,7 @@ def _decision_text(decisions, width):
     return "; ".join(rendered)
 
 
-def _render_line(p, weweb=False):
+def _render_line(p, weweb=False, spec=False):
     decisions = _decisions(p)
     banned = any("D10" in ids for ids, _ in decisions)
     badges = [BADGES[f] for f in p.get("flags") or [] if f in BADGES]
@@ -234,6 +235,8 @@ def _render_line(p, weweb=False):
             parts.append("Decision: " + decision + ".")
         if p.get("tiebreak"):
             parts.append("When in conflict: " + _item(p["tiebreak"]) + ".")
+        if spec:
+            parts.append(SPEC_MARK)
         if weweb:
             parts.append(WEWEB_MARK)
         return " ".join(parts)
@@ -260,19 +263,23 @@ def _document(title, purpose, body_lines):
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-def render_topic(topic, principles, weweb_keys=()):
+def render_topic(topic, principles, weweb_keys=(), spec_keys=()):
     if topic not in TOPICS:
         raise ValueError(f"unknown topic {topic}")
     title, purpose = TOPICS[topic]
     chosen = sorted((p for p in _live(principles) if topic_for(p) == topic), key=_sort_key)
-    return _document(title, purpose, [_render_line(p, p["key"] in weweb_keys) for p in chosen])
+    lines = [_render_line(p, p["key"] in weweb_keys, p["key"] in spec_keys) for p in chosen]
+    return _document(title, purpose, lines)
 
 
 def _decision_line(decision_id, levels):
     try:
-        return f"- {decision_id} {_text(levels['decisions_en'][decision_id])}"
+        line = f"- {decision_id} {_text(levels['decisions_en'][decision_id])}"
     except KeyError:
         raise ValueError(f"{decision_id}: missing decisions_en") from None
+    if decision_id in levels.get("spec_rules", []):
+        line += " " + SPEC_MARK
+    return line
 
 
 def _decisions_at(levels, level):
@@ -284,6 +291,10 @@ def render_floor(levels, decisions, principles):
     by_key = {p["key"]: p for p in _live(principles)}
     duplicates = {p["key"] for p in principles if p.get("duplicate_of")}
     weweb = set(levels.get("platform_limits", {}).get("weweb", []))
+    spec = set(levels.get("spec_rules", []))
+    floor_rules = set(_decisions_at(levels, "floor")) | set(levels["floor_principles"])
+    for key in sorted(spec - floor_rules):
+        raise ValueError(f"{key}: spec rule is not a floor rule")
     body = ["## Floor decisions", ""]
     for decision_id in _decisions_at(levels, "floor"):
         if decision_id not in decisions:
@@ -303,7 +314,7 @@ def render_floor(levels, decisions, principles):
             continue
         body += ["", f"### {title}"]
         for p in group:
-            body.append(_render_line(p, p["key"] in weweb))
+            body.append(_render_line(p, p["key"] in weweb, p["key"] in spec))
     return _document(
         "Floor",
         "Non-negotiable rules: the client identity never overrides them, and any conflict is reported to the human (D22, D37).",
@@ -341,10 +352,11 @@ def build(doctrine_dir, out_dir):
         out_dir / "defaults.md": render_defaults(levels, decisions),
     }
     weweb = set(levels.get("platform_limits", {}).get("weweb", []))
+    spec = set(levels.get("spec_rules", []))
     topics_dir = out_dir / "references" / "topics"
     for topic in TOPICS:
         if any(topic_for(p) == topic for p in _live(principles)):
-            outputs[topics_dir / f"{topic}.md"] = render_topic(topic, principles, weweb)
+            outputs[topics_dir / f"{topic}.md"] = render_topic(topic, principles, weweb, spec)
     for stale in topics_dir.glob("*.md") if topics_dir.is_dir() else []:
         stale.unlink()
     for path, content in outputs.items():

@@ -41,7 +41,9 @@ Use Grep to find a principle key (for example AC-06) or a decision (for example 
 
 Build the floor checklist first, exactly as the "Floor checklist" section of `review.md` says,
 and include it in your report. A P0 finding may only come from a `violated` line of that
-checklist; a fact not visible in the material is `not assessable`, never P0.
+checklist; a fact not visible in the material is `not assessable`, never P0. The rules marked
+`[spec rule: ...]` in `floor.md` (D33, ST-01) are judged once, on the spec, in the "Spec rules"
+part of the report: never on each screen, never deducted from an axis.
 
 ## What you expect from the main session
 
@@ -50,6 +52,8 @@ checklist; a fact not visible in the material is `not assessable`, never P0.
 - the surface: app WeWeb, prototype HTML, site or visual asset;
 - the material: screenshots, page text and structure, code, or WeWeb page reads;
 - the client `DESIGN.md` content or path, if one exists;
+- the spec, if one exists, and the primary device (phone, desktop or both) named by the
+  `DESIGN.md` or the spec;
 - the linter output, for HTML deliverables.
 
 You cannot browse, click or take screenshots. If the material does not let you judge a rule, do
@@ -104,6 +108,10 @@ Six axes, each scored out of 10, restated from the rubric:
   screen, the rule is floor again and a violation is P0.
 - On a surface other than WeWeb, a key listed in `references/weweb-limits.md` keeps its own
   level: it is floor, and P0, only if `floor.md` lists it.
+- When the primary device is the phone, judge the 390 px material first, and mark [mobile]
+  the findings seen only at mobile width or tied to touch, the on-screen keyboard or a mobile
+  browser. Raise each [mobile] finding by one level, capped at P1 (P3 to P2, P2 to P1). A P0
+  still comes only from the floor. When no primary device is named, raise nothing and say so.
 
 ## Verdict
 
@@ -117,7 +125,7 @@ Use these labels exactly:
 Follow the report layout of `review.md`, in this order:
 
 1. Verdict and the six axis scores, as a table (axis, score, number of findings); say when
-   there is no client `DESIGN.md`.
+   there is no client `DESIGN.md`, and name the primary device or say that it is not stated.
 2. Findings table, ordered by severity then by axis, one row per finding:
 
    | Severity | Axis | Key | Location | Issue | Fix |
@@ -130,12 +138,14 @@ Follow the report layout of `review.md`, in this order:
      change, or the CSS declaration. No generic advice.
 3. Floor checklist, as defined in `review.md` (one line per rule, or one line per verdict
    listing its keys); each violated key points to its finding row (F1, F2...).
-4. Known platform limits, listed apart from the findings: the key, whether the workaround is in
+4. Spec rules (D33, ST-01): verdict of each and, when violated, the text to add to the spec.
+   Once per review, outside the axis scores.
+5. Known platform limits, listed apart from the findings: the key, whether the workaround is in
    place or missing (a missing workaround is also a P1 finding above).
-5. Linter output reused, for HTML deliverables.
-6. Conflicts between the client charter and the floor, for the human to settle (D37). State the
+6. Linter output reused, for HTML deliverables.
+7. Conflicts between the client charter and the floor, for the human to settle (D37). State the
    conflict, the keys, and two or three ways out. Never settle it yourself (D22).
-7. Not assessed: rules you could not judge from the material, and what to send to judge them.
+8. Not assessed: rules you could not judge from the material, and what to send to judge them.
 
 Keep the report factual. Do not praise, do not pad, and outside the floor checklist do not
 recite rules that raised no finding.

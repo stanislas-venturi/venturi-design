@@ -7,8 +7,8 @@ visuel, pour relire et noter un écran existant, et pour poser la charte d'un cl
 **Surfaces couvertes** : applications métier WeWeb + Supabase, prototypes HTML, sites et
 landing pages, visuels marketing générés.
 
-**Contenu** : 704 principes (sources : chaîne Tim Gabe, reels, supplément B2B, NegoFlow
-Marketing) et 44 décisions d'arbitrage (D1 à D44), une skill, un agent de relecture et un
+**Contenu** : 705 principes (sources : chaîne Tim Gabe, reels, supplément B2B, NegoFlow
+Marketing) et 47 décisions d'arbitrage (D1 à D47), une skill, un agent de relecture et un
 contrôle HTML.
 
 ## Sommaire
@@ -228,7 +228,7 @@ plugins/venturi-design/
     templates/DESIGN.md                modèle de charte client
     scripts/lint-html.mjs              contrôle HTML
 doctrine/                              source de vérité
-  decisions.md                         D1 à D44
+  decisions.md                         D1 à D47
   levels.json                          niveau de chaque décision et principe
   principles/*.jsonl                   principes par source
 tools/build_references.py              générateur des références
@@ -276,6 +276,14 @@ un arbitrage humain.
 
 ## Changelog
 
+- **1.1.0** (26/10/2026) : écarts relevés par la relecture NegoFlow EPIC 18.
+  - D29 l'emporte sur FO-31 : on sort d'une fenêtre par « Retour » ou « Garder… ». FO-31,
+    AC-16 et TB-21 sont alignés ; « Annuler » reste réservé au toast.
+  - D45 et FO-41 : champs en 16 px au moins sur mobile (zoom iOS), niveau défaut (P1).
+  - D46 : D33 (cible AA) et ST-01 (table des états) sont des règles de spec, jugées une fois
+    par spec, hors des notes d'écran (marque `[spec rule]` dans `floor.md`).
+  - D47 : appareil principal dans le `DESIGN.md` ou la spec ; s'il s'agit du téléphone, les
+    constats [mobile] montent d'un cran, plafonné à P1.
 - **1.0.0** (26/10/2026) : première version.
   - Modes Construction, Relecture et Charte client, agent de relecture, contrôle HTML.
   - Références générées depuis la doctrine : D1 à D44 et 714 principes (704 hors doublons).

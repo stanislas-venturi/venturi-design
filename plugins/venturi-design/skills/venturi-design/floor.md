@@ -9,7 +9,7 @@ Non-negotiable rules: the client identity never overrides them, and any conflict
 - D22 Priority: In design, venturi-design takes priority over the other design skills.
 - D29 Action lexicon: Enregistrer = edit; Valider = legal state change; Annuler = undo (toast); Retour or Garder... to leave a dialog; never a bare Annuler for the business action (Annuler la facture).
 - D30 Undo toast: At least 10 s, paused on hover and focus, operable by keyboard; the duration is a house token.
-- D33 Accessibility level: WCAG 2.2 AA as the target in every spec; formal compliance (audit, statement) only for legally bound clients.
+- D33 Accessibility level: WCAG 2.2 AA as the target in every spec; formal compliance (audit, statement) only for legally bound clients. [spec rule: judged once per spec, see modes/review.md]
 - D35 Dialog and outside click: Never close on outside click a dialog holding an edited form; close with buttons or Esc, with a warning (WeWeb: see references/weweb-limits.md).
 - D37 Client identity vs doctrine: Client identity wins (palette, type, spacing, radii, imagery, voice); the doctrine floor is not negotiable. Any conflict is reported to the human, never settled silently.
 - D38 Statuses in the product UI: A brand mono-accent applies to marketing and visuals; in the product UI, statuses keep distinct desaturated colors, always with a label.
@@ -17,7 +17,7 @@ Non-negotiable rules: the client identity never overrides them, and any conflict
 ## Floor principles
 
 ### Components and states
-- ST-01 Specify all eight states for every data screen before building. Do: Add a state table to each screen spec: state, trigger, visual, copy, available action. Avoid: Discovering the empty or error state in production. Values: 8 states per screen: loading, empty-first-use, empty-no-results, partial...
+- ST-01 Specify all eight states for every data screen before building. Do: Add a state table to each screen spec: state, trigger, visual, copy, available action. Avoid: Discovering the empty or error state in production. Values: 8 states per screen: loading, empty-first-use, empty-no-results, partial... [spec rule: judged once per spec, see modes/review.md]
 - ST-02 Never show 'no data' until the load has actually succeeded. Do: Track three flags per collection: loading, loaded-ok, failed; Show the empty state only when loaded-ok and count = 0. Avoid: Displaying 'Aucune commande' for a second before rows appear; Treating an empty array as proof that there is no data.
 - ST-05 Treat validation errors and system errors with different patterns. Do: Validation: red field border + icon + message under the field; System: message in the affected block with 'Réessayer' and the state of their data. Avoid: Red-highlighting a correct field because the server timed out; Showing a server outage as a field error.
 - ST-08 Contain failures to the failed block, with retry and last data. Do: Per-card error on a dashboard: 'Chiffre d'affaires indisponible. Réessayer'; Keep the previous rows with 'Données du 14:32, actualisation impossible'. Avoid: Full-page error because one widget failed; Wiping visible data on a failed refresh.

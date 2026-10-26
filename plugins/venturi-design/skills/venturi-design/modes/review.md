@@ -7,7 +7,7 @@ the same findings always give the same scores and the same verdict.
 
 - The main session gathers the material: screenshots, page text and structure, code, or the
   WeWeb page read through the WeWeb MCP. Include the surface, the client `DESIGN.md` if any,
-  and the linter output for HTML deliverables.
+  the spec if any, the primary device (see below) and the linter output for HTML deliverables.
 - The main session then calls the `venturi-design-reviewer` agent with that material and with
   the absolute path of the venturi-design skill directory (shown as "Base directory for this
   skill" when the skill loads). The reviewer resolves every skill file from that path. It has
@@ -65,6 +65,18 @@ again and a violation is P0.
 On a surface other than WeWeb, a key listed in `references/weweb-limits.md` keeps its own
 level: it is floor, and P0, only if `floor.md` lists it; otherwise level it as above.
 
+### Primary device
+
+The client `DESIGN.md` or the spec names the primary device: phone, desktop or both. When it
+is the phone:
+- the main session gathers the material at 390 px first, then checks at 360 px;
+- mark [mobile] every finding seen only at mobile width, or tied to touch, the on-screen
+  keyboard or a mobile browser;
+- raise each [mobile] finding by one level, capped at P1: P3 becomes P2, P2 becomes P1. A P1
+  stays P1 and a P0 stays P0: only a floor violation is a P0.
+
+When neither file names the primary device, no level is raised and the report says so.
+
 ## Floor checklist
 
 Every review output carries a floor checklist, built before any finding is written:
@@ -74,11 +86,26 @@ Every review output carries a floor checklist, built before any finding is writt
 - each `violated` key names the finding that reports it, by its row number in the findings
   table (F1 is the first row), for example "violated: AC-06 (F1), D35 (F3)";
 - a fact that is not visible in the material is `not assessable`, never `violated`;
+- a rule marked `[spec rule: ...]` in `floor.md` (D33, ST-01) is judged on the spec, not on
+  each screen. It gets no line in a screen's checklist; its verdict goes in the "Spec rules"
+  part of the report (see below);
 - rules that cannot apply to this deliverable (no dialog, no table, no toast) are not given a
   line; list their keys on one closing line "Not applicable: ...".
 
 A P0 finding may only come from a `violated` line of the checklist. Then go through the surface
 file the same way, and only then add the other findings.
+
+## Spec rules
+
+A spec rule is fixed once, in the spec, so it is judged once:
+- `violated` when the spec in the material misses it (no WCAG 2.2 AA target, no state table
+  for a data screen), `met` when the spec has it, `not assessable` when no spec was sent;
+- a violated spec rule is one P0 on the spec, listed in the "Spec rules" part with the text to
+  add to the spec. It is not deducted from any axis and does not change a screen's verdict;
+- a review of several screens of one spec reports each spec rule once, not once per screen.
+
+A state missing on the screen itself is still judged on the screen, through the state rules
+(for example ST-02, ST-13, TB-26).
 
 ## Findings
 
@@ -127,11 +154,13 @@ thin for a firm verdict, and the report says what to send to complete it.
 
 1. Verdict and the six axis scores, as a table: axis, score, number of findings. When there
    is no client `DESIGN.md`, say so; the Charter consistency axis is then judged against the
-   floor and defaults only.
+   floor and defaults only. Name the primary device, or say that it is not stated.
 2. Findings ordered by severity, then by axis, as a table:
    `| Severity | Axis | Key | Location | Issue | Fix |`
 3. Floor checklist (see above).
-4. Known platform limits, with the workaround in place or missing.
-5. Linter output reused, for HTML deliverables.
-6. Conflicts between the client charter and the floor, for the human to settle (D37).
-7. Not assessed: rules that could not be judged from the material, and what to send to judge them.
+4. Spec rules: D33 and ST-01, each with its verdict and, when violated, the text to add to the
+   spec. Once per review, outside the axis scores.
+5. Known platform limits, with the workaround in place or missing.
+6. Linter output reused, for HTML deliverables.
+7. Conflicts between the client charter and the floor, for the human to settle (D37).
+8. Not assessed: rules that could not be judged from the material, and what to send to judge them.

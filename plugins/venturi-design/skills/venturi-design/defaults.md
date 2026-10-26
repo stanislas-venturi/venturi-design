@@ -34,6 +34,7 @@ Overridable with a written reason recorded in the client DESIGN.md.
 - D40 Client spacing scale: The client's scale applies to its marketing surfaces (site, visuals); the WeWeb app keeps the 4/8 scale unless asked otherwise.
 - D41 Hero height: The client's choice wins on their own site (application of D37).
 - D43 Client DESIGN.md format: Impeccable/Stitch format: tokens in the header, named rules, .impeccable/design.json sidecar. NegoFlow is the model.
+- D45 Mobile form fields: Inputs, selects and search fields at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus; never disable zoom to avoid it.
 
 ## Finish
 Finishing touches; apply once the structure and floor are in place.

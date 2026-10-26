@@ -55,11 +55,11 @@ Précisions sur D10 : E-10 et E-77/E-78 relèvent à la fois d'une règle condit
 | D26 | Champs obligatoires | Une seule convention par projet : « (facultatif) » sur les formulaires courts, astérisque avec légende sur les formulaires d'administration longs. | FO-03 |
 | D27 | Moment de la validation | À l'envoi, avec récapitulatif des erreurs ; ensuite, revalidation en direct des champs en erreur pendant la correction. | FO-06, FO-09 |
 | D28 | Bouton d'envoi | Toujours actif ; désactivé seulement pendant la requête (contre la doc WeWeb qui conseille isValid). | FO-10, FO-11 |
-| D29 | Lexique des actions | « Enregistrer » = modification ; « Valider » = changement d'état juridique ; « Annuler » = défaire (toast) ; « Retour » ou « Garder… » pour sortir d'une fenêtre ; jamais « Annuler » seul pour l'action métier (« Annuler la facture »). | FO-31, ST-25, M-05 |
+| D29 | Lexique des actions | « Enregistrer » = modification ; « Valider » = changement d'état juridique ; « Annuler » = défaire (toast) ; « Retour » ou « Garder… » pour sortir d'une fenêtre ; jamais « Annuler » seul pour l'action métier (« Annuler la facture »). | FO-31, ST-25, M-05 ; AC-16, TB-21 (alignés en v1.1) |
 | D30 | Toast « Annuler » | Au moins 10 s, en pause au survol et au focus, actionnable au clavier ; durée en token maison. | ST-21, AC-23, M-05 |
 | D31 | Valeurs maison sans source | Adoptées comme valeurs par défaut révisables : popup ≤ ~6 champs, 480-640 px, ≤ 90vh ; brouillon au-delà de ~10 champs ; arrière-plan au-delà de ~30 s ; 3 toasts empilés max ; 3 à 6 KPI ; premier tri décroissant sur dates et montants ; recherche à 300 ms ; vue scindée dès 1 280 px. | FO-09, FO-28, FO-34, FO-35, ST-18, ST-21, TB-12, TB-17, TB-32, TB-34 |
 | D32 | Cellule vide | « – » atténué dans les tableaux ; « Non renseigné » dans les fiches et vues en lecture. | TB-10 |
-| D33 | Niveau d'accessibilité | WCAG 2.2 AA comme cible dans toutes les specs ; conformité formelle (audit, déclaration) seulement pour les clients légalement obligés. | AC-39 |
+| D33 | Niveau d'accessibilité | WCAG 2.2 AA comme cible dans toutes les specs ; conformité formelle (audit, déclaration) seulement pour les clients légalement obligés. *Jugée une fois par spec, pas sur chaque écran (D46).* | AC-39 |
 | D34 | Composants codés accessibles | Construits une fois au niveau de l'agence (toasts annoncés, fenêtre, bouton-icône, tableau, recherche dans une liste) et réutilisés. | AC-36 |
 | D35 | Fenêtre et clic extérieur | Jamais de fermeture au clic extérieur pour une fenêtre contenant un formulaire modifié ; fermeture par boutons ou Échap, avec avertissement. | FO-34 l'emporte sur B-23 |
 | D36 | Références et bibliothèques | Bibliothèque de référence gratuite intégrée à la skill : The Component Gallery, IBM Carbon, Shopify Polaris, GOV.UK, Atlassian (liens et règles reformulées). Signets d'inspiration consultés à la main, hors skill : Land-book, Lapa Ninja (landing pages), Pttrns (mobile). Pas d'abonnement Mobbin ou Refero. | — |
@@ -78,3 +78,15 @@ Précisions sur D10 : E-10 et E-77/E-78 relèvent à la fois d'une règle condit
 | D42 | Lueurs de marque | Une signature de marque faite de verre, lueur ou flou est l'exception légitime prévue par D14 ; NegoFlow en est l'exemple de référence. | D14, C-50, D-24 |
 | D43 | Format du DESIGN.md client | Format Impeccable/Stitch : jetons en en-tête, règles nommées, sidecar `.impeccable/design.json`. NegoFlow sert de modèle. | NM-15 |
 | D44 | Règle des deux altitudes | Gardée dans la doctrine sous forme générique, priorité basse, marquée « origine client ». | NM-03 |
+
+## Arbitrages v1.1 (relecture NegoFlow EPIC 18)
+
+*Validés par le PO le 26/10/2026, sur les écarts relevés par la relecture des F1 à F3 de l'EPIC 18.*
+
+| # | Sujet | Décision | Clés |
+|---|---|---|---|
+| D45 | Champs sur mobile | Police d'au moins 16 px dans les champs de saisie, listes et recherches sous le point d'arrêt mobile, pour éviter le zoom d'iOS au focus. Ne jamais bloquer le zoom pour le contourner. Niveau défaut : un écart demande une raison écrite dans le `DESIGN.md` du client. | FO-41 ; D-71, AC-27 |
+| D46 | Règles de spec | D33 (cible WCAG 2.2 AA) et ST-01 (table des états) restent au plancher, mais se jugent une fois par spec et non sur chaque écran : un manque est un seul P0 sur la spec, hors des notes et du verdict des écrans. | D33, ST-01 ; `modes/review.md` |
+| D47 | Appareil principal | Le `DESIGN.md` du client ou la spec nomme l'appareil principal. Si c'est le téléphone, la revue se fait d'abord à 390 px, et chaque constat marqué [mobile] monte d'un cran, plafonné à P1 (P3 vers P2, P2 vers P1). Le P0 reste réservé au plancher. | `modes/review.md`, `templates/DESIGN.md` |
+
+Précision sur D29 : D29 l'emporte sur FO-31, qui proposait « Annuler » en action secondaire. FO-31, AC-16 et TB-21 sont alignés : on sort d'une fenêtre par « Retour » ou « Garder… », on vide une sélection par « Tout désélectionner », et « Annuler » reste réservé au toast qui défait une action.

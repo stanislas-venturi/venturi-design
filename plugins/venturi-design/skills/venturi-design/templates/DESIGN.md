@@ -110,6 +110,10 @@ from one deliverable to the next (composition, layout).>
 - <characteristic>
 - <characteristic>
 
+**Primary device:** <phone, desktop or both, with the share of use if known (for example
+"phone, 90 %")>. When it is the phone, screens are designed and reviewed at 390 px first,
+and review findings marked [mobile] weigh one level more.
+
 ## Colors
 
 <One sentence on the palette as a whole: how many hues, what each family is for.>

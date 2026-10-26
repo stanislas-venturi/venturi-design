@@ -28,7 +28,7 @@ MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 SKILL_PATH = re.compile(r"(?<![\w./-])((?:modes|references|templates|scripts)/[\w./-]+\.(?:md|mjs))")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]")
 SHOUTING = re.compile(r"\b(?:BANNED|FORBIDDEN|NEVER|ALWAYS|MUST|CRITICAL|IMPORTANT)\b|\b[A-Z]{3,}(?: [A-Z]{3,}){2,}\b")
-META_DECISIONS = {"D21", "D23", "D24", "D25"}
+META_DECISIONS = {"D21", "D23", "D24", "D25", "D46", "D47"}
 
 
 def skill_files():

@@ -7,7 +7,7 @@ DOCTRINE = ROOT / "doctrine"
 PRINCIPLE_FILES = ["tim-gabe", "reels", "b2b", "negoflow-marketing"]
 REQUIRED = ["key", "title", "principle", "category", "scope", "sources"]
 LEVELS = {"floor", "default", "finish", "platform-limit", "meta"}
-ALL_DECISIONS = [f"D{n}" for n in range(1, 45)]
+ALL_DECISIONS = [f"D{n}" for n in range(1, 48)]
 
 
 def load_principles():
@@ -83,6 +83,23 @@ def test_levels_cover_all_decisions():
     for key in referenced:
         assert key in by_key, key
         assert not by_key[key].get("duplicate_of"), key
+    floor_decisions = {d for d, level in levels["decisions"].items() if level == "floor"}
+    spec_rules = levels["spec_rules"]
+    assert len(spec_rules) == len(set(spec_rules))
+    assert set(spec_rules) <= floor_decisions | set(floor_keys), spec_rules
+
+
+def test_v11_arbitrations():
+    levels = json.loads((DOCTRINE / "levels.json").read_text(encoding="utf-8"))
+    by_key = principles_by_key()
+    assert levels["spec_rules"] == ["D33", "ST-01"]
+    assert levels["decisions"]["D45"] == "default"
+    assert any(entry.startswith("D45:") for entry in by_key["FO-41"]["decision"])
+    # D29 wins over FO-31: 'Annuler' is never the exit of a dialog.
+    for key in ["FO-31", "AC-16", "TB-21"]:
+        assert "Cancel as secondary" not in json.dumps(by_key[key]), key
+        assert "focus on Annuler" not in json.dumps(by_key[key]), key
+        assert "Marquer payée · Annuler'" not in json.dumps(by_key[key], ensure_ascii=False), key
 
 
 def test_weweb_limits_match_review_findings():

@@ -2,7 +2,7 @@
 # Components and states
 Component behavior and the states every component must handle.
 
-- ST-01 Specify all eight states for every data screen before building. Do: Add a state table to each screen spec: state, trigger, visual, copy, available action. Avoid: Discovering the empty or error state in production. Values: 8 states per screen: loading, empty-first-use, empty-no-results, partial...
+- ST-01 Specify all eight states for every data screen before building. Do: Add a state table to each screen spec: state, trigger, visual, copy, available action. Avoid: Discovering the empty or error state in production. Values: 8 states per screen: loading, empty-first-use, empty-no-results, partial... [spec rule: judged once per spec, see modes/review.md]
 - ST-02 Never show 'no data' until the load has actually succeeded. Do: Track three flags per collection: loading, loaded-ok, failed; Show the empty state only when loaded-ok and count = 0. Avoid: Displaying 'Aucune commande' for a second before rows appear; Treating an empty array as proof that there is no data.
 - ST-05 Treat validation errors and system errors with different patterns. Do: Validation: red field border + icon + message under the field; System: message in the affected block with 'Réessayer' and the state of their data. Avoid: Red-highlighting a correct field because the server timed out; Showing a server outage as a field error.
 - ST-08 Contain failures to the failed block, with retry and last data. Do: Per-card error on a dashboard: 'Chiffre d'affaires indisponible. Réessayer'; Keep the previous rows with 'Données du 14:32, actualisation impossible'. Avoid: Full-page error because one widget failed; Wiping visible data on a failed refresh.

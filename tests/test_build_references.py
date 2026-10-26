@@ -188,6 +188,24 @@ def test_floor_marks_platform_limits(levels, decisions, principles):
     assert mark not in line_of(text, "T-01")
 
 
+def test_floor_marks_spec_rules(levels, decisions, principles):
+    mark = " [spec rule: judged once per spec, see modes/review.md]"
+    levels = {**levels, "spec_rules": ["D30", "T-01"]}
+    text = br.render_floor(levels, decisions, principles)
+    assert line_of(text, "D30").endswith(mark)
+    assert line_of(text, "T-01").endswith(mark)
+    assert mark not in line_of(text, "D29")
+    assert mark not in line_of(text, "T-02")
+    topic = br.render_topic("forms", principles, spec_keys={"T-01"})
+    assert line_of(topic, "T-01").endswith(mark)
+
+
+def test_spec_rule_must_be_floor(levels, decisions, principles):
+    levels = {**levels, "spec_rules": ["D1"]}
+    with pytest.raises(ValueError, match="D1: spec rule is not a floor rule"):
+        br.render_floor(levels, decisions, principles)
+
+
 def test_topic_lines_mark_platform_limits(principles):
     mark = " [WeWeb: platform-limit, see references/weweb-limits.md]"
     text = br.render_topic("forms", principles, weweb_keys={"T-02", "T-03"})

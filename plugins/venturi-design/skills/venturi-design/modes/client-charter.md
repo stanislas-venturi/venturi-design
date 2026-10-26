@@ -29,6 +29,7 @@ Impeccable/Stitch format (D43): tokens in the frontmatter, then prose sections w
 
 - Every token used by the deliverables exists in the frontmatter, with a unit.
 - Every named rule has a reason.
+- The Overview names the primary device (phone, desktop or both).
 - Every override of a default names the default and its reason.
 - No client rule silently overrides the floor; each one is listed under "Floor conflicts".
 - Contrast of each text and surface pair reaches 4.5:1, and 3:1 for controls (AC-01, AC-03).

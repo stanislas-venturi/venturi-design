@@ -43,7 +43,10 @@
     "D41": "default",
     "D42": "finish",
     "D43": "default",
-    "D44": "finish"
+    "D44": "finish",
+    "D45": "default",
+    "D46": "meta",
+    "D47": "meta"
   },
   "decisions_en": {
     "D1": "Onboarding: Short by default. Long only if the answers visibly change the first screen, or to explain a paid offer to highly motivated users. B2B apps: short.",
@@ -85,7 +88,8 @@
     "D41": "Hero height: The client's choice wins on their own site (application of D37).",
     "D42": "Brand glows: A brand signature made of glass, glow or blur is the legitimate exception foreseen by D14; NegoFlow is the reference example.",
     "D43": "Client DESIGN.md format: Impeccable/Stitch format: tokens in the header, named rules, .impeccable/design.json sidecar. NegoFlow is the model.",
-    "D44": "Two-altitudes rule: Kept in the doctrine in generic form, low priority, marked client-origin."
+    "D44": "Two-altitudes rule: Kept in the doctrine in generic form, low priority, marked client-origin.",
+    "D45": "Mobile form fields: Inputs, selects and search fields at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus; never disable zoom to avoid it."
   },
   "floor_principles": [
     "FO-01",
@@ -169,5 +173,9 @@
       "AC-32",
       "M-15"
     ]
-  }
+  },
+  "spec_rules": [
+    "D33",
+    "ST-01"
+  ]
 }
