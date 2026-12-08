@@ -7,7 +7,7 @@ DOCTRINE = ROOT / "doctrine"
 PRINCIPLE_FILES = ["tim-gabe", "reels", "b2b", "negoflow-marketing"]
 REQUIRED = ["key", "title", "principle", "category", "scope", "sources"]
 LEVELS = {"floor", "default", "finish", "platform-limit", "meta"}
-ALL_DECISIONS = [f"D{n}" for n in range(1, 48)]
+ALL_DECISIONS = [f"D{n}" for n in range(1, 58)]
 
 
 def load_principles():

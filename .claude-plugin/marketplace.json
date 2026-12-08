@@ -10,7 +10,7 @@
       "name": "venturi-design",
       "source": "./plugins/venturi-design",
       "description": "Agency UX/UI doctrine for Venturi AI projects: builds and reviews WeWeb apps, HTML prototypes, sites and marketing visuals against validated rules and the client's DESIGN.md.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "design"
     }
   ]

@@ -18,7 +18,7 @@ def test_marketplace_lists_plugin():
     entry = marketplace["plugins"][0]
     assert entry["name"] == "venturi-design"
     assert entry["source"] == "./plugins/venturi-design"
-    assert entry["version"] == "1.1.0"
+    assert entry["version"] == "1.2.0"
     assert entry["category"] == "design"
 
 
@@ -26,5 +26,5 @@ def test_plugin_manifest():
     plugin = load(PLUGIN)
     entry = load(MARKETPLACE)["plugins"][0]
     assert plugin["name"] == "venturi-design"
-    assert plugin["version"] == "1.1.0"
+    assert plugin["version"] == "1.2.0"
     assert plugin["version"] == entry["version"]

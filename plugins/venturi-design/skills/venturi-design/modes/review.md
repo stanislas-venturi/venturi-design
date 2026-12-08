@@ -107,6 +107,15 @@ A spec rule is fixed once, in the spec, so it is judged once:
 A state missing on the screen itself is still judged on the screen, through the state rules
 (for example ST-02, ST-13, TB-26).
 
+## Blur test
+
+Before scoring, blur the screenshot (or squint at it) and write two facts in the report: where
+the eye lands first, and how many reading levels the screen has. When the eye lands on a label,
+a link or decoration instead of the key value or the primary action, or when levels blur into
+one, that is a finding on the Hierarchy and layout axis (D54), even when every heuristic is met.
+Then walk the user paths the material allows (first time, nominal case, errors, permission
+refused, interruption) and list the paths the material does not show under "Not assessed".
+
 ## Findings
 
 Each finding gives, on one entry:

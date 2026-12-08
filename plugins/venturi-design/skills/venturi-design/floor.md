@@ -13,6 +13,7 @@ Non-negotiable rules: the client identity never overrides them, and any conflict
 - D35 Dialog and outside click: Never close on outside click a dialog holding an edited form; close with buttons or Esc, with a warning (WeWeb: see references/weweb-limits.md).
 - D37 Client identity vs doctrine: Client identity wins (palette, type, spacing, radii, imagery, voice); the doctrine floor is not negotiable. Any conflict is reported to the human, never settled silently.
 - D38 Statuses in the product UI: A brand mono-accent applies to marketing and visuals; in the product UI, statuses keep distinct desaturated colors, always with a label.
+- D56 Never blocked: Checks guide, they do not forbid: no button disabled by a check, no forced step; flag and offer a one-tap fix. Only a legal, safety or data-integrity rule blocks, with its fix.
 
 ## Floor principles
 

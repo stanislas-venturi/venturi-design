@@ -46,7 +46,17 @@
     "D44": "finish",
     "D45": "default",
     "D46": "meta",
-    "D47": "meta"
+    "D47": "meta",
+    "D48": "default",
+    "D49": "default",
+    "D50": "default",
+    "D51": "default",
+    "D52": "default",
+    "D53": "default",
+    "D54": "default",
+    "D55": "meta",
+    "D56": "floor",
+    "D57": "meta"
   },
   "decisions_en": {
     "D1": "Onboarding: Short by default. Long only if the answers visibly change the first screen, or to explain a paid offer to highly motivated users. B2B apps: short.",
@@ -89,7 +99,15 @@
     "D42": "Brand glows: A brand signature made of glass, glow or blur is the legitimate exception foreseen by D14; NegoFlow is the reference example.",
     "D43": "Client DESIGN.md format: Impeccable/Stitch format: tokens in the header, named rules, .impeccable/design.json sidecar. NegoFlow is the model.",
     "D44": "Two-altitudes rule: Kept in the doctrine in generic form, low priority, marked client-origin.",
-    "D45": "Mobile form fields: Inputs, selects and search fields at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus; never disable zoom to avoid it."
+    "D45": "Mobile form fields: Inputs, selects and search fields at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus; never disable zoom to avoid it.",
+    "D48": "Progressive disclosure: Show only what serves the moment; details, advanced settings and rare cases open on click. A screen that shows everything up front needs a written reason.",
+    "D49": "Smart defaults: Prefill what the system knows or guesses (context, history, AI with its confidence shown), most likely choice first. FO-24 holds: never default a consequential choice.",
+    "D50": "Thumb zone: When the phone is the primary device, primary actions sit at the bottom of the screen, large and well spaced; information stays at the top.",
+    "D51": "Empty states: A first-use empty state shows a sober illustration or icon, one sentence saying what to do and an obvious action button, distinct from no results and from errors.",
+    "D52": "Conventions: Universal conventions first (magnifier for search, labeled green, orange and red statuses, swipe to archive on mobile), then internal consistency. A local invention needs a reason.",
+    "D53": "Perceived speed: Skeletons shaped like the content rather than a spinner. Optimistic UI for small reversible actions (D17), never for a legal or financial act (validate, send, pay).",
+    "D54": "Values first: On a record or summary, values outrank labels: quieter labels, real section titles, one strong figure per zone, neutral links, action color kept for the primary action.",
+    "D56": "Never blocked: Checks guide, they do not forbid: no button disabled by a check, no forced step; flag and offer a one-tap fix. Only a legal, safety or data-integrity rule blocks, with its fix."
   },
   "floor_principles": [
     "FO-01",

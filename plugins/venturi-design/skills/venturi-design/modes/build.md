@@ -16,6 +16,11 @@ Default mode. Design or build a WeWeb screen, an HTML prototype, a site page or 
    a legal state change, Annuler only to undo (toast), Retour or Garder to leave a dialog;
    never a bare Annuler for a business action (write Annuler la facture).
 
+6. Walk every path before building and again before delivery, in the place of the real user
+   (field work, one hand, in a hurry): first time, later times, nominal case, errors, permission
+   refused, device without the capability, interruption, screen reader. Note what each path
+   needs for input, reading, visibility and flow, and fix or report it.
+
 ## While building
 
 - Take values from the client tokens first, then from the house values in `defaults.md`.
@@ -37,7 +42,10 @@ Checklist for the pass:
 - contrast 4.5:1 for text, 3:1 for controls and focus rings;
 - keyboard path for every action, focus visible, targets of at least 24 px;
 - no dialog holding an edited form closes on outside click (D35);
-- reversible actions offer Undo, irreversible ones a confirmation (D17, D30);
+- reversible actions offer Undo, irreversible ones a confirmation in an app dialog, never the
+  browser confirm() (D17, D30);
+- no check blocks the user without a one-tap way out; only a legal, safety or data-integrity
+  rule blocks, with its reason and fix (D56);
 - platform limits handled with their native workaround and listed as known limits.
 
 ## Linter on HTML deliverables

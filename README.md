@@ -8,7 +8,7 @@ visuel, pour relire et noter un écran existant, et pour poser la charte d'un cl
 landing pages, visuels marketing générés.
 
 **Contenu** : 705 principes (sources : chaîne Tim Gabe, reels, supplément B2B, NegoFlow
-Marketing) et 47 décisions d'arbitrage (D1 à D47), une skill, un agent de relecture et un
+Marketing) et 57 décisions d'arbitrage (D1 à D57), une skill, un agent de relecture et un
 contrôle HTML.
 
 ## Sommaire
@@ -228,7 +228,7 @@ plugins/venturi-design/
     templates/DESIGN.md                modèle de charte client
     scripts/lint-html.mjs              contrôle HTML
 doctrine/                              source de vérité
-  decisions.md                         D1 à D47
+  decisions.md                         D1 à D57
   levels.json                          niveau de chaque décision et principe
   principles/*.jsonl                   principes par source
 tools/build_references.py              générateur des références
@@ -276,6 +276,13 @@ un arbitrage humain.
 
 ## Changelog
 
+- **1.2.0** (08/12/2026) : principes UX de Stanislas (recettes client du 27/11 et NegoFlow du 04/12).
+  - D48 à D54 (défaut) : divulgation progressive, valeurs par défaut, zone du pouce, états vides,
+    conventions, vitesse perçue, valeurs d'abord.
+  - D56 (plancher) : jamais bloqué ; un contrôle guide, seule une exigence légale, de sécurité
+    ou d'intégrité bloque, avec sa raison et sa correction.
+  - D55 et D57 (méta) : test du flou avant la note et parcours de tous les trajets, dans les
+    modes Relecture et Construction. Précision sur D17 : jamais le `confirm()` du navigateur.
 - **1.1.0** (26/10/2026) : écarts relevés par la relecture NegoFlow EPIC 18.
   - D29 l'emporte sur FO-31 : on sort d'une fenêtre par « Retour » ou « Garder… ». FO-31,
     AC-16 et TB-21 sont alignés ; « Annuler » reste réservé au toast.

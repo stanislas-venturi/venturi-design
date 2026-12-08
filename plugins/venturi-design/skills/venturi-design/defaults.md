@@ -35,6 +35,13 @@ Overridable with a written reason recorded in the client DESIGN.md.
 - D41 Hero height: The client's choice wins on their own site (application of D37).
 - D43 Client DESIGN.md format: Impeccable/Stitch format: tokens in the header, named rules, .impeccable/design.json sidecar. NegoFlow is the model.
 - D45 Mobile form fields: Inputs, selects and search fields at 16 px or more below the mobile breakpoint, so iOS does not zoom on focus; never disable zoom to avoid it.
+- D48 Progressive disclosure: Show only what serves the moment; details, advanced settings and rare cases open on click. A screen that shows everything up front needs a written reason.
+- D49 Smart defaults: Prefill what the system knows or guesses (context, history, AI with its confidence shown), most likely choice first. FO-24 holds: never default a consequential choice.
+- D50 Thumb zone: When the phone is the primary device, primary actions sit at the bottom of the screen, large and well spaced; information stays at the top.
+- D51 Empty states: A first-use empty state shows a sober illustration or icon, one sentence saying what to do and an obvious action button, distinct from no results and from errors.
+- D52 Conventions: Universal conventions first (magnifier for search, labeled green, orange and red statuses, swipe to archive on mobile), then internal consistency. A local invention needs a reason.
+- D53 Perceived speed: Skeletons shaped like the content rather than a spinner. Optimistic UI for small reversible actions (D17), never for a legal or financial act (validate, send, pay).
+- D54 Values first: On a record or summary, values outrank labels: quieter labels, real section titles, one strong figure per zone, neutral links, action color kept for the primary action.
 
 ## Finish
 Finishing touches; apply once the structure and floor are in place.
