@@ -27,9 +27,6 @@ contrôle HTML.
 
 - **Claude Code** installé (CLI, app de bureau ou extension IDE) et connecté
   (`claude auth login`).
-- **Accès au dépôt** : il est privé, sous le compte GitHub `venturi-ai`. Demander une
-  invitation de collaborateur à Stanislas, l'accepter, puis vérifier que `git` ou `gh` est
-  connecté à ce compte GitHub sur la machine (`gh auth status`).
 - **Node.js** pour le contrôle HTML. **Python 3** et **uv** seulement pour contribuer.
 
 ## Installation
@@ -42,7 +39,7 @@ ensuite dans tous les projets.
 Fonctionne partout, y compris quand on utilise l'app de bureau.
 
 ```bash
-claude plugin marketplace add venturi-ai/venturi-design
+claude plugin marketplace add stanislas-venturi/venturi-design
 ```
 
 ```bash
@@ -52,7 +49,7 @@ claude plugin install venturi-design@venturi-design
 ### Depuis une session Claude Code en terminal
 
 ```
-/plugin marketplace add venturi-ai/venturi-design
+/plugin marketplace add stanislas-venturi/venturi-design
 /plugin install venturi-design@venturi-design
 ```
 
@@ -80,9 +77,7 @@ Les sessions déjà ouvertes ne voient le plugin qu'après redémarrage.
 | Désinstaller | `claude plugin uninstall venturi-design@venturi-design` |
 | Retirer la marketplace | `claude plugin marketplace remove venturi-design` |
 
-La mise à jour automatique d'une marketplace privée demande un jeton GitHub sur la machine.
-Sans jeton, lancer la mise à jour à la main après chaque nouvelle version (voir le
-[changelog](#changelog)).
+Après chaque nouvelle version, lancer la mise à jour (voir le [changelog](#changelog)).
 
 ## Utilisation
 
@@ -205,7 +200,7 @@ Tout conflit entre ces niveaux est signalé à l'humain, jamais tranché en sile
 | Symptôme | Cause probable et solution |
 |---|---|
 | La skill ne se déclenche pas | Session ouverte avant l'installation : en ouvrir une nouvelle. Sinon, nommer « venturi-design » dans la demande ou appeler `/venturi-design:venturi-design`. |
-| `marketplace add` échoue (dépôt introuvable, 404) | Invitation au dépôt non acceptée, ou compte GitHub de la machine différent. Vérifier avec `gh auth status`. |
+| `marketplace add` échoue (dépôt introuvable, 404) | Nom du dépôt mal saisi : c'est `stanislas-venturi/venturi-design`. |
 | `/plugin` indisponible dans l'app de bureau | Les commandes `/plugin` ouvrent une fenêtre de terminal. Passer par `claude plugin …` dans un terminal. |
 | Ancienne version après une publication | Lancer `claude plugin marketplace update venturi-design` puis `claude plugin update venturi-design@venturi-design`. |
 | Une autre skill de design contredit venturi-design | venturi-design l'emporte (D22). Ajouter la règle de priorité au `CLAUDE.md` global si elle n'y est pas déjà. |
@@ -297,3 +292,8 @@ un arbitrage humain.
   - Limites WeWeb issues de la recette du 26/10/2026.
   - Les mécaniques limites (D10) sont rendues comme « à ne pas faire », sans liste
     Faire/Éviter. F-64 et E-40 sont sortis de D10.
+
+## Licence
+
+[MIT](LICENSE). Les principes issus de sources tierces citent leur source dans le champ
+`sources` de chaque fichier `doctrine/principles/*.jsonl`.

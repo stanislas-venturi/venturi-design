@@ -94,7 +94,7 @@ Précision sur D29 : D29 l'emporte sur FO-31, qui proposait « Annuler » en act
 ## Arbitrages v1.2 (principes UX de Stanislas)
 
 *Intégrés à la demande du PO le 08/12/2026. Source : retours de recette client (27/11) et NegoFlow (04/12),
-voir `research/principes-stanislas.md`. Formulation et niveaux à relire dans la PR.*
+sources internes non publiées. Formulation et niveaux à relire dans la PR.*
 
 | # | Sujet | Décision | Clés |
 |---|---|---|---|
