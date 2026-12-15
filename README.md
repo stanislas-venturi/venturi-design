@@ -39,7 +39,7 @@ ensuite dans tous les projets.
 Fonctionne partout, y compris quand on utilise l'app de bureau.
 
 ```bash
-claude plugin marketplace add stanislas-venturi/venturi-design
+claude plugin marketplace add venturi-ai/venturi-design-oss
 ```
 
 ```bash
@@ -49,7 +49,7 @@ claude plugin install venturi-design@venturi-design
 ### Depuis une session Claude Code en terminal
 
 ```
-/plugin marketplace add stanislas-venturi/venturi-design
+/plugin marketplace add venturi-ai/venturi-design-oss
 /plugin install venturi-design@venturi-design
 ```
 
@@ -200,7 +200,7 @@ Tout conflit entre ces niveaux est signalé à l'humain, jamais tranché en sile
 | Symptôme | Cause probable et solution |
 |---|---|
 | La skill ne se déclenche pas | Session ouverte avant l'installation : en ouvrir une nouvelle. Sinon, nommer « venturi-design » dans la demande ou appeler `/venturi-design:venturi-design`. |
-| `marketplace add` échoue (dépôt introuvable, 404) | Nom du dépôt mal saisi : c'est `stanislas-venturi/venturi-design`. |
+| `marketplace add` échoue (dépôt introuvable, 404) | Nom du dépôt mal saisi : c'est `venturi-ai/venturi-design-oss`. |
 | `/plugin` indisponible dans l'app de bureau | Les commandes `/plugin` ouvrent une fenêtre de terminal. Passer par `claude plugin …` dans un terminal. |
 | Ancienne version après une publication | Lancer `claude plugin marketplace update venturi-design` puis `claude plugin update venturi-design@venturi-design`. |
 | Une autre skill de design contredit venturi-design | venturi-design l'emporte (D22). Ajouter la règle de priorité au `CLAUDE.md` global si elle n'y est pas déjà. |
